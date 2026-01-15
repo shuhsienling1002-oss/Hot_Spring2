@@ -9,12 +9,16 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# --- 🔐 Layer 0.5: Password Protection (密碼鎖) ---
+# --- 🔐 Layer 0.5: Password Protection (密碼鎖 - 隱私版) ---
 # 在顯示任何內容前，先檢查密碼
+# type="password" 會讓輸入的字變成圓點點，旁邊的人也看不到
 check_password = st.text_input("🔒 請輸入密碼以進入", type="password")
+
 if check_password != "1234":
-    st.info("請輸入密碼 (1234) 開始使用")
-    st.stop()  # 密碼錯誤則停止執行下面的程式碼
+    # 修正：這裡不再顯示密碼，只提示錯誤
+    st.error("⛔ 尚未輸入密碼或密碼錯誤。")
+    st.info("💡 提示：請輸入協會提供的 4 位數專屬密碼。")
+    st.stop()  # 停止執行，除非密碼正確
 
 # --- 📱 Mobile CSS (針對溫泉主題優化視覺) ---
 st.markdown("""
